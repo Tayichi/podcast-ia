@@ -1,0 +1,5 @@
+anthropic>=2.20,<3
+edge-tts>=7.0
+feedparser>=6.0
+lameenc>=1.8
+requests>=2.31

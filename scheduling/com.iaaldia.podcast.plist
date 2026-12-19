@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Ejecuta el podcast cada día a las 07:00 en este Mac. Instrucciones en el README. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.iaaldia.podcast</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>RUTA_DEL_PROYECTO/scheduling/run_local.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardErrorPath</key>
+  <string>/tmp/iaaldia-podcast.err</string>
+</dict>
+</plist>

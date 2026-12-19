@@ -1,0 +1,77 @@
+name: Episodio diario
+
+on:
+  schedule:
+    # 05:00 UTC = 06:00 en Madrid en invierno, 07:00 en verano.
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Regenerar el episodio de hoy aunque ya exista"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcast
+  cancel-in-progress: false
+
+jobs:
+  episodio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Recuperar los episodios ya publicados
+        run: |
+          mkdir -p site
+          if git fetch --depth=1 origin gh-pages; then
+            git archive FETCH_HEAD | tar -x -C site
+          fi
+
+      - name: Generar el episodio
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_VOICE_HOST_1: ${{ vars.GEMINI_VOICE_HOST_1 }}
+          GEMINI_VOICE_HOST_2: ${{ vars.GEMINI_VOICE_HOST_2 }}
+          GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
+          VOICE_HOST_1: ${{ vars.VOICE_HOST_1 }}
+          VOICE_HOST_2: ${{ vars.VOICE_HOST_2 }}
+          TTS_PROVIDER: ${{ vars.TTS_PROVIDER }}
+          TTS_RATE: ${{ vars.TTS_RATE }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
+          PODCAST_TITLE: ${{ vars.PODCAST_TITLE }}
+          PODCAST_EMAIL: ${{ vars.PODCAST_EMAIL }}
+          HOST_1_NAME: ${{ vars.HOST_1_NAME }}
+          HOST_2_NAME: ${{ vars.HOST_2_NAME }}
+          PODCAST_BASE_URL: ${{ vars.PODCAST_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          SITE_DIR: site
+        run: python main.py ${{ inputs.force && '--force' || '' }}
+
+      # Se publica como una rama gh-pages de un solo commit, para que el historial
+      # del repositorio no crezca con cada MP3 (se conservan los últimos episodios).
+      - name: Publicar en GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd site
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Episodio $(date -u +%F)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
