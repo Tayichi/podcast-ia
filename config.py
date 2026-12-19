@@ -89,7 +89,7 @@ TTS_PROVIDER = env("TTS_PROVIDER", "gemini" if env("GEMINI_API_KEY") else "edge"
 EPISODE = {
     # Gemini habla a ~170 palabras/min y las voces de Microsoft a ~145:
     # el valor por defecto apunta a unos 5 minutos en cada caso.
-    "target_words": int(env("TARGET_WORDS", "850" if TTS_PROVIDER == "gemini" else "750")),
+    "target_words": int(env("TARGET_WORDS", "900" if TTS_PROVIDER == "gemini" else "750")),
     "max_stories": int(env("MAX_STORIES", "5")),
     # Ventana de noticias: 36 h cubre bien los fines de semana y husos horarios.
     "lookback_hours": int(env("LOOKBACK_HOURS", "36")),

@@ -47,7 +47,8 @@ def check_audio_config() -> None:
 def main() -> int:
     args = parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
-    logging.getLogger("httpx").setLevel(logging.WARNING)
+    for noisy in ("httpx", "httpx2"):  # el SDK de Anthropic registra cada petición HTTP
+        logging.getLogger(noisy).setLevel(logging.WARNING)
 
     tz = ZoneInfo(config.TIMEZONE)
     episode_date = date.fromisoformat(args.date) if args.date else datetime.now(tz).date()

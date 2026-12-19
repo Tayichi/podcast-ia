@@ -101,7 +101,7 @@ Para desactivarlo: `launchctl unload ~/Library/LaunchAgents/com.iaaldia.podcast.
 Todo está en `config.py`:
 
 - **Presentadores**: nombres (`HOST_1_NAME`, `HOST_2_NAME`) y personalidad (campo `role`).
-- **Duración**: `TARGET_WORDS` (850 palabras ≈ 5 min con Gemini) y `MAX_STORIES`.
+- **Duración**: `TARGET_WORDS` (900 palabras ≈ 5 min con Gemini) y `MAX_STORIES`.
 - **Fuentes**: añade o quita feeds RSS en `FEEDS`.
 - **Estilo del guion**: las instrucciones a Claude están en `_system_prompt()` de `podcast/script.py`.
 - **Calidad/coste del guion**: `PODCAST_CLAUDE_EFFORT` (`low`, `medium` por defecto, `high`…).
