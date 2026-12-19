@@ -44,6 +44,14 @@ def check_audio_config() -> None:
         sys.exit(f"TTS_PROVIDER desconocido: {tts['provider']!r} (usa 'gemini', 'edge' o 'azure').")
 
 
+def publish_site(site_dir: Path, episodes: list) -> None:
+    """Regenera feed.xml e index.html y copia la portada."""
+    site_dir.mkdir(parents=True, exist_ok=True)
+    cover = copy_cover(config.ROOT / "assets", site_dir)
+    write_feed(site_dir, config.PODCAST, episodes, cover)
+    write_index(site_dir, config.PODCAST, episodes, cover)
+
+
 def main() -> int:
     args = parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
@@ -56,7 +64,8 @@ def main() -> int:
     episodes = load_episodes(site_dir)
 
     if not (args.force or args.dry_run or args.no_audio) and any(e["date"] == episode_date.isoformat() for e in episodes):
-        log.info("El episodio del %s ya existe; nada que hacer (usa --force para regenerarlo).", episode_date)
+        log.info("El episodio del %s ya existe (usa --force para regenerarlo); solo se actualiza el feed.", episode_date)
+        publish_site(site_dir, episodes)
         return 0
 
     # 1. Noticias y guion ------------------------------------------------------
@@ -140,9 +149,7 @@ def main() -> int:
     }
     episodes = prune(site_dir, add_episode(episodes, episode), config.EPISODE["keep_episodes"])
     save_episodes(site_dir, episodes)
-    cover = copy_cover(config.ROOT / "assets", site_dir)
-    write_feed(site_dir, config.PODCAST, episodes, cover)
-    write_index(site_dir, config.PODCAST, episodes, cover)
+    publish_site(site_dir, episodes)
     log.info("Listo: %s (%d:%02d min) → %s", episode["title"], duration // 60, duration % 60, site_dir / audio_rel)
     return 0
 
