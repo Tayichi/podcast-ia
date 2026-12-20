@@ -2,8 +2,8 @@ name: Episodio diario
 
 on:
   schedule:
-    # 05:00 UTC = 06:00 en Madrid en invierno, 07:00 en verano.
-    - cron: "0 5 * * *"
+    # De lunes a viernes a las 05:00 UTC = 06:00 en Madrid en invierno, 07:00 en verano.
+    - cron: "0 5 * * 1-5"
   workflow_dispatch:
     inputs:
       force:

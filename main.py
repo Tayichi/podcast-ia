@@ -68,6 +68,16 @@ def main() -> int:
         publish_site(site_dir, episodes)
         return 0
 
+    if episode_date.weekday() >= 5 and not (args.force or args.date or args.dry_run):
+        log.info("El %s es fin de semana: no hay episodio (usa --force para generarlo); solo se actualiza el feed.", episode_date)
+        publish_site(site_dir, episodes)
+        return 0
+
+    # Sale de lunes a viernes: el lunes recoge también las noticias del fin de semana.
+    episode_cfg = dict(config.EPISODE)
+    if episode_date.weekday() == 0:
+        episode_cfg["lookback_hours"] += 48
+
     # 1. Noticias y guion ------------------------------------------------------
     if args.script:
         script = json.loads(args.script.read_text(encoding="utf-8"))
@@ -76,7 +86,7 @@ def main() -> int:
         covered = [s["link"] for e in episodes[:7] for s in e.get("sources", [])]
         items = fetch_news(
             config.FEEDS,
-            lookback_hours=config.EPISODE["lookback_hours"],
+            lookback_hours=episode_cfg["lookback_hours"],
             max_items=config.EPISODE["max_candidates"],
             per_feed_limit=config.EPISODE["per_feed_limit"],
             exclude_links=covered,
@@ -99,7 +109,7 @@ def main() -> int:
                 episode_date=episode_date,
                 podcast=config.PODCAST,
                 hosts=config.HOSTS,
-                episode=config.EPISODE,
+                episode=episode_cfg,
                 claude=config.CLAUDE,
                 recent_titles=[e["script_title"] for e in episodes[:5]],
             )

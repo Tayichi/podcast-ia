@@ -36,14 +36,15 @@ def env(name: str, default: str = "") -> str:
 # --- El programa -------------------------------------------------------------
 
 PODCAST = {
-    "title": env("PODCAST_TITLE", "IA al Día"),
+    "title": env("PODCAST_TITLE", "La prevIA del Daily"),
     "description": env(
         "PODCAST_DESCRIPTION",
-        "Cada mañana, en unos cinco minutos, dos presentadores repasan y comentan "
-        "las novedades más importantes de la inteligencia artificial: IA generativa, "
-        "modelos de lenguaje, lanzamientos, investigación y negocio.",
+        "La previa de tu Daily: de lunes a viernes, en unos cinco minutos, dos "
+        "presentadores repasan y comentan las novedades más importantes de la "
+        "inteligencia artificial (IA generativa, modelos de lenguaje, lanzamientos, "
+        "investigación y negocio) para que llegues a la reunión al día.",
     ),
-    "author": env("PODCAST_AUTHOR", "IA al Día"),
+    "author": env("PODCAST_AUTHOR", "La prevIA del Daily"),
     "email": env("PODCAST_EMAIL", ""),  # opcional; algunos directorios lo piden
     "language": "es-es",
     "category": "Technology",

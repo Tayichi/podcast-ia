@@ -1,6 +1,6 @@
-# IA al Día — podcast diario de IA generado automáticamente
+# La prevIA del Daily — podcast de IA de lunes a viernes, generado automáticamente
 
-Cada mañana este proyecto produce un episodio de unos 5 minutos en el que dos presentadores, **Lucía** y **Dani**, comentan las noticias más importantes de IA generativa, LLMs e inteligencia artificial en general, y lo publica como podcast con su feed RSS.
+De lunes a viernes, cada mañana, este proyecto produce un episodio de unos 5 minutos en el que dos presentadores, **Lucía** y **Dani**, comentan las noticias más importantes de IA generativa, LLMs e inteligencia artificial en general, y lo publica como podcast con su feed RSS.
 
 ```
 Fuentes RSS ──► noticias de las últimas 36 h ──► Claude elige 4-5 y escribe el diálogo
@@ -14,7 +14,7 @@ Fuentes RSS ──► noticias de las últimas 36 h ──► Claude elige 4-5 y
 | Guion | `podcast/script.py` | Claude (`claude-opus-5-5`) selecciona las historias y escribe el diálogo en español como JSON estructurado. Solo usa los hechos de las noticias recibidas. |
 | Audio | `podcast/tts.py` | Gemini 3.8 Flash TTS lee el diálogo entero con las dos voces a la vez, así que suena a conversación real. Se codifica en MP3 sin necesitar ffmpeg. |
 | Publicación | `podcast/feed.py` | Genera `feed.xml` (compatible con Apple Podcasts, Spotify, Pocket Casts, Overcast…) y una web con reproductor. Conserva los últimos 30 episodios. |
-| Programación | `.github/workflows/daily.yml` | GitHub Actions lo ejecuta cada día y lo publica en GitHub Pages. |
+| Programación | `.github/workflows/daily.yml` | GitHub Actions lo ejecuta de lunes a viernes y lo publica en GitHub Pages. |
 
 ---
 
@@ -55,11 +55,11 @@ python main.py               # episodio completo → site/episodes/AAAA-MM-DD.mp
 Si el guion te gusta pero quieres repetir solo el audio: `python main.py --script work/AAAA-MM-DD/script.json --force`.
 Para ver la web en local: `python -m http.server -d site 8000` y abre http://localhost:8000.
 
-## 3. Publícalo cada día con GitHub Actions
+## 3. Publícalo con GitHub Actions
 
 1. Crea un repositorio en GitHub (por ejemplo `podcast-ia`) y sube esta carpeta:
    ```bash
-   git init -b main && git add -A && git commit -m "Podcast IA al Día"
+   git init -b main && git add -A && git commit -m "Podcast La prevIA del Daily"
    git remote add origin https://github.com/TU_USUARIO/podcast-ia.git
    git push -u origin main
    ```
@@ -70,7 +70,7 @@ Para ver la web en local: `python -m http.server -d site 8000` y abre http://loc
 3. En *Actions → Episodio diario → Run workflow*, lanza el primer episodio a mano. Creará la rama `gh-pages`.
 4. En *Settings → Pages*, elige *Deploy from a branch* → `gh-pages` / `(root)`.
 
-A partir de ahí se publica solo cada día a las 06:00 (07:00 en verano, hora de Madrid). Tu feed queda en:
+A partir de ahí se publica solo de lunes a viernes a las 06:00 (07:00 en verano, hora de Madrid). Tu feed queda en:
 
 ```
 https://TU_USUARIO.github.io/podcast-ia/feed.xml
@@ -87,7 +87,7 @@ https://TU_USUARIO.github.io/podcast-ia/feed.xml
 
 ## Alternativa: ejecutarlo en tu Mac en lugar de GitHub
 
-`scheduling/com.iaaldia.podcast.plist` lo lanza cada día a las 07:00 con launchd (el Mac tiene que estar encendido). Genera los episodios en `site/`, pero no los publica en internet.
+`scheduling/com.iaaldia.podcast.plist` lo lanza de lunes a viernes a las 07:00 con launchd (el Mac tiene que estar encendido). Genera los episodios en `site/`, pero no los publica en internet.
 
 ```bash
 sed "s|RUTA_DEL_PROYECTO|$PWD|" scheduling/com.iaaldia.podcast.plist > ~/Library/LaunchAgents/com.iaaldia.podcast.plist
