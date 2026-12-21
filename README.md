@@ -70,7 +70,7 @@ Para ver la web en local: `python -m http.server -d site 8000` y abre http://loc
 3. En *Actions → Episodio diario → Run workflow*, lanza el primer episodio a mano. Creará la rama `gh-pages`.
 4. En *Settings → Pages*, elige *Deploy from a branch* → `gh-pages` / `(root)`.
 
-A partir de ahí se publica solo de lunes a viernes a las 06:00 (07:00 en verano, hora de Madrid). Tu feed queda en:
+A partir de ahí se publica solo de lunes a viernes, de madrugada. Hay tres intentos, a las 01:17, 03:17 y 05:17 hora de Madrid (una hora más tarde en verano), porque GitHub a veces retrasa las ejecuciones programadas. El primero que arranca crea el episodio y los demás no lo repiten. Tu feed queda en:
 
 ```
 https://TU_USUARIO.github.io/podcast-ia/feed.xml
